@@ -1,14 +1,14 @@
 # APOMORPH-VDW-Metamaterial: Adaptive Van der Waals Metamaterial with Dynamic Stiffness Switching & Piezoelectric Impact Recovery
 
-A physics-informed Monte-Carlo impact simulation evaluating **APOMORPH-VDW** — a bio-inspired cellular metamaterial architecture combining $\text{TaSe}_2/\text{MoS}_2$ structural superlubricity, reversible disulfide self-healing elastomers, and nanostructured $\text{AlN}$ piezoelectric energy harvesting for soft robotics and unmanned aerial vehicles.
+A physics-informed Monte-Carlo impact simulation evaluating **APOMORPH-VDW** — a bio-inspired cellular metamaterial architecture combining TaSe2/MoS2 structural superlubricity, reversible disulfide self-healing elastomers, and nanostructured AlN piezoelectric energy harvesting for soft robotics and unmanned aerial vehicles.
 
 ## Overview
 Conventional robot and drone airframes face a fundamental mechanical trade-off: rigid lattices preserve structural geometry under normal flight loads but transmit destructive peak deceleration (`G-force`) and accumulate brittle fractures upon high-speed impact, whereas passive soft foams cushion low-speed collisions but bottom out (`densification`) at high velocities without recovering kinetic energy.
 
-This repository models a nonlinear cellular impact buffer ($25\text{ mm}$ thickness, $1.2\text{ kg}$ chassis) using a 2nd-order Runge-Kutta (`RK2`, $\Delta t = 0.05\text{ ms}$) integrator with explicit energy conservation auditing across impact velocities $2.00\text{ m/s}$ to $12.00\text{ m/s}$ (15 Monte-Carlo seeds), comparing:
-1. **Rigid Lattice ($12.0\text{ MPa}$):** High structural rigidity under normal loads, severe peak deceleration, and progressive brittle fracture above critical strain ($\varepsilon_{\text{crit}} = 0.035$).
-2. **Passive Soft Foam ($1.8\text{ MPa}$):** Low-speed cushioning followed by nonlinear densification (`bottoming-out`) and permanent foam crushing above $\varepsilon_{\text{crit}} = 0.28$, with zero energy recovery.
-3. **`APOMORPH-VDW` (Adaptive $12.0 \to 1.8\text{ MPa}$):** Maintains rigid structural support at rest/low strain, transitions smoothly into a phonon-assisted superlubricious damping state above trigger strain ($\varepsilon > 0.08$), recovers micro-damage via dynamic disulfide bond reformation, and converts a conservative fraction ($\eta_{\text{piezo}} = 0.24$) of viscoelastic damping work into electrical energy via $\text{AlN}$ piezoelectric elements.
+This repository models a nonlinear cellular impact buffer (`25 mm` thickness, `1.2 kg` chassis) using a 2nd-order Runge-Kutta (`RK2`, `Δt = 0.05 ms`) integrator with explicit energy conservation auditing across impact velocities `2.00 m/s` to `12.00 m/s` (15 Monte-Carlo seeds), comparing:
+1. **Rigid Lattice (`12.0 MPa`):** High structural rigidity under normal loads, severe peak deceleration, and progressive brittle fracture above critical strain (`ε_crit = 0.035`).
+2. **Passive Soft Foam (`1.8 MPa`):** Low-speed cushioning followed by nonlinear densification (`bottoming-out`) and permanent foam crushing above `ε_crit = 0.28`, with zero energy recovery.
+3. **`APOMORPH-VDW` (Adaptive `12.0 → 1.8 MPa`):** Maintains rigid structural support at rest/low strain, transitions smoothly into a phonon-assisted superlubricious damping state above trigger strain (`ε > 0.08`), recovers micro-damage via dynamic disulfide bond reformation, and converts a conservative fraction (`η_piezo = 0.24`) of viscoelastic damping work into electrical energy via AlN piezoelectric elements.
 
 ## Benchmark Results
 ![Impact Benchmark](apomorph_impact_benchmark.png)
@@ -28,9 +28,9 @@ This repository models a nonlinear cellular impact buffer ($25\text{ mm}$ thickn
 | **12.00 m/s** | 3439.2 G | 1809.4 G | **1292.3 G** | 92.3% | 97.4% | **99.4%** | 5.0% | 98.9% |
 
 ### Key Takeaways & Physical Limitations
-- **High-Velocity Cushioning Crossover ($\ge 8.25\text{ m/s}$):** While passive soft foam yields lower deceleration at low speeds ($2.00\text{--}7.00\text{ m/s}$), `APOMORPH-VDW` outperforms both rigid and soft baselines at high-energy impacts ($8.25\text{--}12.00\text{ m/s}$), reducing peak deceleration by **62.4%** relative to the rigid lattice (`1292.3 G` vs `3439.2 G`) and **28.6%** relative to bottomed-out soft foam (`1809.4 G`).
-- **Self-Healing Trade-Offs & Model Assumptions:** Post-impact structural integrity (`99.4%` at $12.00\text{ m/s}$ vs `92.3%` rigid and `97.4%` soft foam) reflects the modeled disulfide bond reformation factor (recovering $82\%$ of reversible micro-damage, i.e., residual damage penalty $0.18$) rather than zero physical micro-cracking.
-- **Conservative Piezoelectric Budget:** Piezoelectric energy recovery (`0.7%–5.0%` of initial kinetic energy) is bounded by $\eta_{\text{piezo}} = 0.24$ applied strictly to viscoelastic damping work within the `RK2` energy conservation loop (`98.9%–99.6%` energy balance closure).
+- **High-Velocity Cushioning Crossover (`≥ 8.25 m/s`):** While passive soft foam yields lower deceleration at low speeds (`2.00–7.00 m/s`), `APOMORPH-VDW` outperforms both rigid and soft baselines at high-energy impacts (`8.25–12.00 m/s`), reducing peak deceleration by **62.4%** relative to the rigid lattice (`1292.3 G` vs `3439.2 G`) and **28.6%** relative to bottomed-out soft foam (`1809.4 G`).
+- **Self-Healing Trade-Offs & Model Assumptions:** Post-impact structural integrity (`99.4%` at `12.00 m/s` vs `92.3%` rigid and `97.4%` soft foam) reflects the modeled disulfide bond reformation factor (recovering `82%` of reversible micro-damage, i.e., residual damage penalty `0.18`) rather than zero physical micro-cracking.
+- **Conservative Piezoelectric Budget:** Piezoelectric energy recovery (`0.7%–5.0%` of initial kinetic energy) is bounded by `η_piezo = 0.24` applied strictly to viscoelastic damping work within the `RK2` energy conservation loop (`98.9%–99.6%` energy balance closure).
 
 ## Quickstart
 ```bash
